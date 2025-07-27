@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Gallery Enhancements */
+.gallery-item {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+/* Lightbox Customization */
+.lb-data .lb-caption {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.lb-nav a.lb-prev,
+.lb-nav a.lb-next {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.lb-nav a.lb-prev:hover,
+.lb-nav a.lb-next:hover {
+  opacity: 1;
+}
+
+.lb-closeContainer .lb-close {
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.lb-closeContainer .lb-close:hover {
+  opacity: 1;
+}
+
+/* Enhanced hover effects for gallery images */
+.gallery-hover-overlay {
+  background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+  backdrop-filter: blur(2px);
+}
+
+/* Smooth animations for AOS */
+[data-aos] {
+  pointer-events: none;
+}
+
+[data-aos].aos-animate {
+  pointer-events: auto;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .gallery-item:hover {
+    transform: scale(1.02);
+  }
+  
+  .lb-data .lb-caption {
+    font-size: 14px;
+  }
+}
+
+/* Loading animation for images */
+.gallery-image-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Mobile UX Improvements */
+@media (max-width: 768px) {
+  /* Ensure minimum touch target size */
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Improve text readability on mobile */
+  body {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Better spacing for mobile */
+  .mobile-spacing {
+    padding: 1rem;
+    margin: 0.5rem 0;
+  }
+  
+  /* Improve form inputs on mobile */
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 12px 16px !important;
+  }
+  
+  /* Better button spacing */
+  .mobile-button {
+    padding: 12px 20px;
+    margin: 8px 0;
+  }
+  
+  /* Improve navigation touch targets */
+  nav button, nav a {
+    padding: 12px;
+    min-height: 48px;
+  }
+  
+  /* Better mobile menu spacing */
+  .mobile-menu-item {
+    padding: 16px 20px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Improve focus states for accessibility */
+button:focus, a:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Better touch feedback */
+@media (hover: none) and (pointer: coarse) {
+  button:hover, a:hover {
+    transform: none;
+  }
+  
+  button:active, a:active {
+    transform: scale(0.98);
+  }
+}
